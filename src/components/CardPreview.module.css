@@ -1,0 +1,973 @@
+﻿.section {
+  padding: 7rem 0 6rem;
+  position: relative;
+  background: var(--bg);
+}
+
+.bgGlow1 {
+  position: absolute;
+  top: -100px; left: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(124,152,245,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.bgGlow2 {
+  position: absolute;
+  bottom: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* â”€â”€ Section header â”€â”€ */
+.sectionHead {
+  max-width: 640px;
+  margin: 0 auto 4rem;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  border: 1px solid rgba(124,152,245,0.2);
+}
+
+.badgeDot {
+  width: 7px; height: 7px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.75); }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.accent {
+  background: linear-gradient(130deg, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sub {
+  font-size: 1rem;
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+/* ── Info tip ── */
+.infoTipWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 0.3rem;
+}
+
+.infoBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.7);
+  background: transparent;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 900;
+  font-style: italic;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.18s;
+  flex-shrink: 0;
+}
+
+.infoBtn:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.infoPopover {
+  position: fixed;
+  width: 240px;
+  background: #fff;
+  color: #1a1a2e;
+  font-size: 0.78rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.55;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(124, 152, 245, 0.3);
+  border-top: 2.5px solid #7C98F5;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  pointer-events: none;
+  z-index: 100;
+  letter-spacing: 0;
+  font-family: var(--font-body, sans-serif);
+  -webkit-text-fill-color: initial;
+  background-clip: initial;
+  -webkit-background-clip: initial;
+}
+
+/* arrow pointing up toward the ⓘ button */
+.infoPopover::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  right: 1rem;
+  border: 6px solid transparent;
+  border-bottom-color: #7C98F5;
+}
+
+[data-theme='dark'] .infoPopover {
+  background: #1e2140;
+  color: #e8ecff;
+  border-color: rgba(124, 152, 245, 0.35);
+  border-top-color: #7C98F5;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+
+[data-theme='dark'] .infoPopover::after {
+  border-bottom-color: #7C98F5;
+}
+
+/* â”€â”€ Two-column layout â”€â”€ */
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ── Plant growth card wrapper ── */
+.plantCard {
+  width: 100%;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 1.25rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Plant growth ── */
+.plantWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.seedImg {
+  width: 110px;
+  height: auto;
+  animation: seedBounce 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+  mix-blend-mode: multiply; /* white bg transparent in light mode */
+}
+
+:global([data-theme="dark"]) .seedImg {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+}
+
+@keyframes seedBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45%       { transform: translateY(-8px) scale(1.05); }
+  60%       { transform: translateY(-4px) scale(1.02); }
+}
+
+.treeSvg {
+  width: 130px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgba(21,128,61,0.25));
+}
+
+.treeLeaf {
+  transform-origin: bottom center;
+  animation: leafPop 0.4s cubic-bezier(0.34,1.56,0.64,1) var(--d, 0s) both;
+}
+
+@keyframes leafPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.plantTitle {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--fg);
+  text-align: center;
+}
+
+.plantCaption {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  text-align: center;
+}
+
+/* ── Progress bar ── */
+.progressWrap {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.progressLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.progressPct {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 3px;
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.progressSteps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stepDot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.stepCircle {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--fg-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+.stepDone .stepCircle {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: #fff;
+}
+
+.stepLabel {
+  font-size: 0.65rem;
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+
+.stepDone .stepLabel { color: var(--accent); }
+
+/* â”€â”€ Form fields â”€â”€ */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.fieldRow {
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.fieldFocused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124,152,245,0.12);
+  background: var(--bg);
+}
+
+.fieldDone {
+  border-color: var(--success);
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+
+.fieldIcon { font-size: 0.85rem; }
+
+.checkmark {
+  margin-left: auto;
+  color: var(--success);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.fieldInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--fg);
+  font-family: var(--font-body);
+  padding: 0;
+}
+
+.fieldInput::placeholder { color: var(--fg-muted); opacity: 0.5; }
+
+/* â”€â”€ Success banner â”€â”€ */
+.successBanner {
+  margin-top: 1.25rem;
+  background: linear-gradient(135deg, rgba(124,152,245,0.1), rgba(168,85,247,0.1));
+  border: 1.5px solid rgba(124,152,245,0.25);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.successCta {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+/* â”€â”€ Card side â”€â”€ */
+.cardSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 100px;
+}
+
+.cardLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+}
+
+.cardLabelDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.cardScene {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+/* â”€â”€ Digital card â€” matches reference image exactly â”€â”€ */
+.card {
+  width: 100%;
+  max-width: 440px;
+  /* Landscape business-card ratio ~1.75:1 */
+  background: #4a63a0;
+  border-radius: 18px;
+  padding: 1.4rem 1.5rem 1.25rem;
+  box-shadow:
+    0 20px 60px rgba(45, 74, 133, 0.4),
+    0 8px 24px rgba(0,0,0,0.18);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: var(--font-body);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 28px 72px rgba(45, 74, 133, 0.5),
+    0 12px 32px rgba(0,0,0,0.22);
+}
+
+.cardActive {
+  box-shadow:
+    0 24px 64px rgba(45, 74, 133, 0.5),
+    0 8px 24px rgba(0,0,0,0.18);
+}
+
+/* Upper section: logo left | right column */
+.cardUpper {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Logo â€” large white circle */
+.cardLogo {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+/* Right column */
+.cardRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+/* Social icons row + PRIMARY badge */
+.cardSocialRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.cardSocialIcon {
+  display: flex;
+  align-items: center;
+  opacity: 0.9;
+}
+
+/* PRIMARY badge â€” yellow pill with arrow */
+.primaryBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #e8a21a;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.65rem 0.22rem 0.55rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.primaryArrow {
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+/* Company name */
+.cardCompanyName {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+  text-align: right;
+}
+
+/* Job title */
+.cardJobTitle {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.78);
+  text-align: right;
+}
+
+.cardPlaceholder {
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Divider */
+.cardDivider {
+  height: 1px;
+  background: rgba(255,255,255,0.22);
+  margin: 0.75rem 0 0.85rem;
+}
+
+/* Person name */
+.cardName {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+/* Two phones on same row */
+.cardPhonesRow {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+/* Contact row (phone / email) */
+.cardContact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.88);
+  font-weight: 500;
+}
+
+/* â”€â”€ Logo image inside circle â”€â”€ */
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* â”€â”€ Large card variant (modal) â”€â”€ */
+.cardLarge { max-width: 520px; }
+.cardLarge .cardCompanyName { font-size: 1.2rem; }
+.cardLarge .cardName { font-size: 1.1rem; }
+.cardLarge .cardLogo { width: 92px; height: 92px; }
+
+/* â”€â”€ Logo upload zone â”€â”€ */
+.logoUpload {
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: var(--bg-alt);
+}
+.logoUpload:hover { border-color: var(--accent); background: var(--bg); }
+.logoUploadDrag { border-color: var(--accent) !important; background: var(--accent-light) !important; }
+.logoUploadDone { border-style: solid; border-color: var(--success); cursor: default; }
+.fileInputHidden { display: none; }
+
+.logoUploadEmpty {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.logoUploadIcon {
+  width: 48px; height: 48px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+}
+.logoUploadText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.logoUploadText strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.logoUploadText span {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+}
+.logoPreviewRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.logoThumb {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  object-fit: contain;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  flex-shrink: 0;
+}
+.logoMeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+.logoFileName {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.logoFileOk {
+  font-size: 0.72rem;
+  color: var(--success);
+  font-weight: 600;
+}
+.logoRemove {
+  background: none;
+  border: none;
+  color: var(--fg-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.logoRemove:hover { color: #ef4444; background: rgba(239,68,68,0.08); }
+
+/* ── Color picker ── */
+.colorPickerWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.colorPickerLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+}
+
+.colorSwatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.colorSwatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  padding: 0;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.colorSwatch:hover {
+  transform: scale(1.18);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.colorSwatchActive {
+  border-color: var(--fg);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+}
+
+/* Custom color row */
+.customColorRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.customColorSwatch {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.customColorSwatch:hover { border-color: var(--accent); }
+
+.customColorPreview {
+  width: 100%;
+  height: 100%;
+}
+
+.colorNativeInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.hexInput {
+  flex: 1;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.88rem;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.04em;
+}
+
+.hexInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124,152,245,0.12);
+}
+
+.hexInput::placeholder { color: var(--fg-muted); opacity: 0.5; }
+
+/* ── Preview button ── */
+.previewBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  margin-top: 0.25rem;
+  font-family: var(--font-body);
+}
+.previewBtn:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+/* â”€â”€ Full-screen modal â”€â”€ */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeBg 0.2s ease;
+}
+@keyframes fadeBg {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.modalBox {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2rem 2rem 1.75rem;
+  max-width: 580px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  animation: slideUp 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+}
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.modalClose {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 36px; height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--fg-muted);
+  transition: color 0.15s, background 0.15s;
+}
+.modalClose:hover { color: var(--fg); background: var(--border); }
+.modalLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.modalSub {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  text-align: center;
+  line-height: 1.6;
+  margin-top: -0.25rem;
+}
+.modalCta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(124,152,245,0.35);
+  transition: opacity 0.2s, transform 0.15s;
+}
+.modalCta:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Hint + NFC */
+.cardHint {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  font-weight: 500;
+  text-align: center;
+  min-height: 1.2em;
+  transition: color 0.3s;
+}
+
+.nfcHint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.nfcRing {
+  position: absolute;
+  left: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(124,152,245,0.3);
+  animation: nfcPulse 2s ease-out infinite;
+}
+
+.nfcRing2 { animation-delay: 1s; }
+
+@keyframes nfcPulse {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.nfcIcon {
+  font-size: 1.1rem;
+  position: relative;
+  z-index: 1;
+  margin-left: 0.25rem;
+}
+
+.nfcText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+/* â”€â”€ Responsive â”€â”€ */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .cardSide {
+    position: static;
+    order: -1;
+  }
+
+  .card { max-width: 360px; }
+}

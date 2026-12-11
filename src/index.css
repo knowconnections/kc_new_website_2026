@@ -1,0 +1,113 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Colors */
+  --bg: #ffffff;
+  --bg-alt: #f7f8fc;
+  --fg: #0f1117;
+  --fg-muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #1D9BF0;
+  --accent-light: #E8F5FE;
+  --accent-dark: #0D7BC4;
+  --gradient-start: #1D9BF0;
+  --gradient-end: #1D9BF0;
+  --success: #10b981;
+  --card-shadow: 0 4px 24px rgba(29,155,240,0.10);
+
+  /* Type */
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0f18;
+    --bg-alt: #13152a;
+    --fg: #f0f2ff;
+    --fg-muted: #9ca3af;
+    --border: #1f2137;
+    --accent: #1D9BF0;
+    --accent-light: #0d2030;
+    --accent-dark: #5BBEF5;
+    --card-shadow: 0 4px 24px rgba(29,155,240,0.20);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d0f18;
+  --bg-alt: #13152a;
+  --fg: #f0f2ff;
+  --fg-muted: #9ca3af;
+  --border: #1f2137;
+  --accent: #1D9BF0;
+  --accent-light: #0d2030;
+  --accent-dark: #5BBEF5;
+  --card-shadow: 0 4px 24px rgba(29,155,240,0.20);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-up.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marqueeReverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal, .reveal-up { opacity: 1; transform: none; }
+}

@@ -1,0 +1,107 @@
+.page { padding-top: 80px; }
+
+/* ── Hero ── */
+.hero {
+  position: relative; padding: 5rem 1.5rem 4rem; text-align: center; overflow: hidden;
+}
+.heroBg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,152,245,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.heroInner { position: relative; max-width: 700px; margin: 0 auto; }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.14em; color: var(--accent); margin-bottom: 1rem;
+}
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 900; letter-spacing: -0.03em; color: var(--fg); line-height: 1.1; margin-bottom: 1.1rem;
+}
+.accent {
+  background: linear-gradient(130deg, var(--accent), #a855f7);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.heroSub { font-size: 1rem; color: var(--fg-muted); line-height: 1.7; max-width: 580px; margin: 0 auto; }
+
+/* ── Filter ── */
+.filterRow {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  padding: 0 1.5rem 2rem; max-width: 900px; margin: 0 auto;
+}
+.filterBtn {
+  background: var(--bg-alt); border: 1.5px solid var(--border);
+  color: var(--fg-muted); font-size: 0.82rem; font-weight: 600;
+  padding: 0.4rem 1rem; border-radius: 100px; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.filterBtn:hover { border-color: var(--accent); color: var(--accent); }
+.filterActive {
+  background: var(--accent) !important; border-color: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* ── Grid ── */
+.grid { padding: 0 1.5rem 5rem; background: var(--bg); }
+.gridInner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--bg-alt); border: 1.5px solid var(--border); border-radius: 20px;
+  padding: 1.75rem 1.5rem; display: flex; flex-direction: column; gap: 0.9rem;
+  text-decoration: none; color: inherit;
+  transition: border-color 0.25s, transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  border-color: var(--accent); transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(124,152,245,0.1);
+}
+.cardLogo { width: 120px; height: auto; display: block; }
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.cardCat {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 0.25rem 0.75rem; border-radius: 100px;
+}
+.cardRead { font-size: 0.75rem; color: var(--fg-muted); }
+.cardTitle {
+  font-family: var(--font-display); font-size: 1.08rem; font-weight: 800;
+  color: var(--fg); line-height: 1.35; flex: 1;
+}
+.cardExcerpt { font-size: 0.85rem; color: var(--fg-muted); line-height: 1.65; }
+.cardFooter { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.cardFeature { font-size: 0.74rem; color: var(--fg-muted); font-style: italic; }
+.cardArrow { font-size: 1.1rem; transition: transform 0.2s; }
+.card:hover .cardArrow { transform: translateX(4px); }
+
+/* ── CTA ── */
+.ctaSection {
+  padding: 5rem 1.5rem; background: var(--bg-alt);
+  text-align: center; border-top: 1px solid var(--border);
+}
+.ctaInner { max-width: 580px; margin: 0 auto; }
+.ctaTitle {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900; letter-spacing: -0.025em; color: var(--fg); margin-bottom: 0.75rem;
+}
+.ctaDesc { font-size: 1rem; color: var(--fg-muted); margin-bottom: 2rem; }
+.ctaBtns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btnPrimary {
+  display: inline-flex; align-items: center;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+  padding: 0.75rem 1.75rem; border-radius: 100px; transition: background 0.2s, transform 0.2s;
+}
+.btnPrimary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btnOutline {
+  display: inline-flex; align-items: center;
+  border: 1.5px solid var(--border); color: var(--fg); font-weight: 600; font-size: 0.95rem;
+  padding: 0.75rem 1.75rem; border-radius: 100px; transition: border-color 0.2s, color 0.2s;
+}
+.btnOutline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) { .gridInner { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .gridInner { grid-template-columns: 1fr; } }

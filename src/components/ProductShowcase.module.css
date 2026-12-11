@@ -1,0 +1,944 @@
+.section {
+  padding: 6rem 0;
+  background: var(--bg);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.65rem;
+  text-wrap: balance;
+}
+
+.sub {
+  font-size: 1rem;
+  color: var(--fg-muted);
+  line-height: 1.65;
+}
+
+/* Body layout */
+.body {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Feature selector */
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.featureBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-alt);
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  width: 100%;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  position: relative;
+}
+
+.featureBtn:hover {
+  border-color: var(--border);
+  transform: translateX(2px);
+}
+
+.featureBtnActive {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+.fIcon {
+  font-size: 1.4rem;
+  width: 42px;
+  height: 42px;
+  background: var(--bg);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.featureBtnActive .fIcon {
+  background: #fff;
+}
+
+.fText { flex: 1; min-width: 0; }
+
+.fLabel {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--fg);
+  margin-bottom: 2px;
+}
+
+.fTagline {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.featureBtnActive .fTagline { color: var(--accent); }
+
+.fArrow {
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.featureBtnActive .fArrow,
+.featureBtn:hover .fArrow {
+  opacity: 1;
+  transform: none;
+  color: var(--accent);
+}
+
+/* Phone mockup */
+.phoneWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  gap: 1.5rem;
+}
+
+.phoneGlow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  pointer-events: none;
+  transition: background 0.6s ease;
+  z-index: 0;
+}
+
+.phone {
+  width: 300px;
+  height: 600px;
+  background: #0f172a;
+  border-radius: 44px;
+  padding: 14px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 30px 80px rgba(0,0,0,0.35),
+    0 8px 24px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.phoneSpeaker {
+  width: 56px;
+  height: 5px;
+  background: #1e293b;
+  border-radius: 3px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.phoneCamera {
+  position: absolute;
+  top: 18px;
+  right: 30px;
+  width: 10px;
+  height: 10px;
+  background: #1e293b;
+  border-radius: 50%;
+}
+
+.phoneScreen {
+  flex: 1;
+  width: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  animation: screenFade 0.35s ease;
+}
+
+@keyframes screenFade {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.phoneVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 32px;
+}
+
+.phoneHomeBar {
+  width: 80px;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+/* Callout chip */
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 0.7rem 1.25rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.calloutIcon {
+  font-size: 1.5rem;
+}
+
+.calloutLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.calloutStat {
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Progress dots */
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  border: none;
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+
+.dotActive {
+  width: 20px;
+  background: var(--accent);
+}
+
+/* ─── Phone screen internals ─── */
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+}
+
+.screenDark {
+  background: #0f172a;
+  color: #fff;
+}
+
+.screenLight {
+  background: #fff;
+  color: #0f172a;
+}
+
+.screenHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sh { letter-spacing: 0.02em; }
+
+.shBadge {
+  font-size: 0.6rem;
+  background: rgba(34,197,94,0.15);
+  color: #4ade80;
+  padding: 2px 7px;
+  border-radius: 100px;
+}
+
+/* Dialpad */
+.callBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem 0.75rem;
+}
+
+.callAvatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.callName {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.callRole {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 0.4rem;
+}
+
+.mutualBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(99,102,241,0.2);
+  border: 1px solid rgba(99,102,241,0.4);
+  border-radius: 100px;
+  padding: 3px 10px;
+  font-size: 0.62rem;
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+.mutualIcon { font-size: 0.75rem; }
+
+.mutualNames {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.callTimer {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.25rem;
+}
+
+.callBtns {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.muteBtn, .speakerBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  font-size: 0.9rem;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.endBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scanner */
+.scanBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  gap: 0.75rem;
+}
+
+.viewfinder {
+  width: 100%;
+  aspect-ratio: 1.6;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #6366f1;
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner[data-pos="tl"] { top: 6px; left: 6px; border-top-width: 2px; border-left-width: 2px; border-radius: 3px 0 0 0; }
+.corner[data-pos="tr"] { top: 6px; right: 6px; border-top-width: 2px; border-right-width: 2px; border-radius: 0 3px 0 0; }
+.corner[data-pos="bl"] { bottom: 6px; left: 6px; border-bottom-width: 2px; border-left-width: 2px; border-radius: 0 0 0 3px; }
+.corner[data-pos="br"] { bottom: 6px; right: 6px; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 3px 0; }
+
+.scanLine {
+  position: absolute;
+  left: 8px; right: 8px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+  animation: scanMove 2s ease-in-out infinite;
+}
+
+@keyframes scanMove {
+  0% { top: 10%; }
+  50% { top: 80%; }
+  100% { top: 10%; }
+}
+
+.miniCard {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  width: 80%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.mcTop {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.mcLogo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  flex-shrink: 0;
+}
+
+.mcName {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.mcRole {
+  font-size: 0.55rem;
+  color: #64748b;
+}
+
+.mcDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.52rem;
+  color: #475569;
+}
+
+.scanResult {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.scanCheck {
+  width: 18px;
+  height: 18px;
+  background: rgba(74,222,128,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+.scanSub {
+  font-size: 0.58rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: -0.4rem;
+}
+
+/* Digital Card */
+.dcCard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.dcBg {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #6366f122 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.dcAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+}
+
+.dcName {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 0.1rem;
+}
+
+.dcTitle { font-size: 0.62rem; color: #64748b; }
+
+.dcLinks {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.3rem 0;
+}
+
+.dcLink {
+  width: 28px;
+  height: 28px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.dcStats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.dcStatNum {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+}
+
+.dcStatLabel {
+  font-size: 0.55rem;
+  color: #64748b;
+  text-align: center;
+}
+
+.dcDivider {
+  width: 1px;
+  height: 28px;
+  background: #e2e8f0;
+}
+
+.dcShare {
+  width: 100%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem;
+  cursor: default;
+  margin-top: 0.2rem;
+}
+
+/* Leads kanban */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  padding: 0.6rem;
+  flex: 1;
+}
+
+.kCol { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.kHead {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0;
+}
+
+.kDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+}
+
+.kLabel {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.kCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 0.35rem 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.kAvatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.kName {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.kScore {
+  font-size: 0.5rem;
+  color: #94a3b8;
+}
+
+/* Messages */
+.msgList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.msgItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.msgAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.msgContent { flex: 1; min-width: 0; }
+
+.msgTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.msgName {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.msgTime {
+  font-size: 0.55rem;
+  color: #94a3b8;
+}
+
+.msgPreview {
+  font-size: 0.6rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msgBadge {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.msgInputBar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.msgInput {
+  flex: 1;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.6rem;
+  color: #94a3b8;
+}
+
+.msgSend {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Ask AI */
+.aiBadge {
+  font-size: 0.58rem;
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.aiBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+}
+
+.aiUserMsg {
+  align-self: flex-end;
+  background: rgba(99,102,241,0.2);
+  border: 1px solid rgba(99,102,241,0.3);
+  color: rgba(255,255,255,0.9);
+  font-size: 0.62rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px 10px 3px 10px;
+  max-width: 85%;
+  font-style: italic;
+}
+
+.aiRes {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px 10px 10px 10px;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.aiResHead {
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 0.1rem;
+}
+
+.aiContact {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+}
+
+.aiContactAvatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.aiContactName {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+}
+
+.aiContactLast {
+  font-size: 0.52rem;
+  color: rgba(255,255,255,0.35);
+}
+
+.aiUrgency {
+  margin-left: auto;
+  font-size: 0.52rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.aiPromptBar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9px;
+  padding: 0.4rem 0.7rem;
+  margin-top: auto;
+}
+
+.aiPromptText {
+  flex: 1;
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.25);
+  font-style: italic;
+}
+
+.aiSend {
+  font-size: 0.75rem;
+  color: #818cf8;
+  font-weight: 700;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 880px) {
+  .body {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .featureList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .fTagline { display: none; }
+
+  .phoneWrap { order: -1; }
+
+  .phone {
+    width: 260px;
+    height: 520px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featureList {
+    grid-template-columns: 1fr;
+  }
+}

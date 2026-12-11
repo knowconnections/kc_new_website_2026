@@ -1,0 +1,210 @@
+.section {
+  padding: 5rem 0 6rem;
+  background: var(--bg-alt);
+}
+
+.header {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 max(1.5rem, env(safe-area-inset-left, 0px)) 3.5rem;
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 900;
+  color: var(--fg);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.65rem;
+  text-wrap: balance;
+}
+
+.sub {
+  font-size: 1rem;
+  color: var(--fg-muted);
+  line-height: 1.65;
+}
+
+/* ── Grid ── */
+.grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 max(1.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease,
+    border-color 0.3s,
+    box-shadow 0.35s;
+}
+
+.card:hover {
+  border-color: var(--case-color);
+  box-shadow:
+    0 0 0 1px var(--case-color),
+    0 20px 60px color-mix(in srgb, var(--case-color) 20%, transparent),
+    0 4px 16px rgba(0,0,0,0.06);
+  transform: translateY(-6px);
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  background: var(--case-grad);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+.card:hover .cardGlow { opacity: 0.03; }
+
+/* ── Header ── */
+.cardHeader {
+  position: relative;
+  z-index: 1;
+  background: var(--case-grad);
+  padding: 1.5rem 1.75rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerEmoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card:hover .headerEmoji {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.cardNum {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+}
+
+.cTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.15);
+}
+
+/* ── Body ── */
+.cardBody {
+  position: relative;
+  z-index: 1;
+  padding: 1.4rem 1.6rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+
+/* ── Problem / Solution blocks ── */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+}
+
+.blockLabel {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fg-muted);
+}
+.blockLabel[data-type="problem"]  { color: #ef4444; }
+.blockLabel[data-type="solution"] { color: var(--case-color); }
+
+.blockText {
+  font-size: 0.855rem;
+  color: var(--fg);
+  line-height: 1.6;
+  opacity: 0.85;
+  transition: opacity 0.25s;
+}
+.card:hover .blockText { opacity: 1; }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.4rem 0;
+}
+
+/* ── Outcome ── */
+.outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  background: color-mix(in srgb, var(--case-color) 8%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--case-color) 20%, transparent);
+  transition: background 0.3s, border-color 0.3s, transform 0.25s;
+  margin-top: 1rem;
+}
+.card:hover .outcome {
+  background: color-mix(in srgb, var(--case-color) 13%, transparent);
+  border-color: color-mix(in srgb, var(--case-color) 35%, transparent);
+  transform: scale(1.015);
+}
+
+.outcomeText {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.4;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,306 @@
+/* ── Section ── */
+.section {
+  padding: 7rem 1.5rem 10rem;
+  background: var(--bg);
+}
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 5rem;
+
+  /* Fade-up reveal (default state) */
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity  0.9s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0s),
+    transform 0.9s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.header.isIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.headline {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--fg);
+  margin-bottom: 1.2rem;
+}
+
+.headline em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hlConnect { color: var(--accent); }
+.hlGrow    { color: #22c55e; }
+.hlRepeat  { color: #3b82f6; }
+
+.sub {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+/* ── Steps container ── */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Sticky wrapper per step ── */
+.stepWrap {
+  position: sticky;
+}
+
+/* ── Card (default = reveal start state) ── */
+.card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--card-border, rgba(0,0,0,0.08));
+  background: var(--bg-card, var(--bg));
+  box-shadow: 0 4px 32px rgba(0,0,0,0.06);
+
+  /* Fade-up reveal (default state) */
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity  0.9s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0s),
+    transform 0.9s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+/* ── Revealed state ── */
+.card.isIn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Text panel ── */
+.textPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  overflow: hidden;
+  min-height: 340px;
+}
+
+/* Ghost number — top-right, inside text panel */
+.ghost {
+  position: absolute;
+  top: -0.5rem;
+  right: 1rem;
+  font-size: clamp(5rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.07;
+  pointer-events: none;
+  user-select: none;
+}
+
+.textInner {
+  position: relative;
+  z-index: 1;
+}
+
+.stepLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.stepTitle {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--fg);
+  margin-bottom: 1rem;
+}
+
+.stepBody {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+  margin-bottom: 1.4rem;
+  max-width: 380px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  background: var(--bg);
+  border: 1px solid var(--card-border, rgba(0,0,0,0.1));
+  border-radius: 20px;
+  padding: 0.3rem 0.85rem;
+}
+
+/* ── Visual panel ── */
+.visualPanel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-light) 0%, transparent 70%);
+  padding: 2rem;
+  min-height: 340px;
+  overflow: visible;
+}
+
+.visual {
+  position: relative;
+  z-index: 1;
+}
+
+.svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  filter: drop-shadow(0 16px 40px rgba(0,0,0,0.14));
+  border-radius: 28px;
+}
+
+/* Wrapper to position phone + NFC card together */
+.phoneWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* NFC card floating near the phone */
+.nfcCard {
+  position: absolute;
+  width: 155px;
+  bottom: 60px;
+  right: -70px;
+  transform: rotate(-16deg);
+  transform-origin: top left;
+  filter: drop-shadow(0 12px 28px rgba(29, 155, 240, 0.4));
+  animation: nfcFloat 3s ease-in-out infinite;
+  z-index: 5;
+}
+
+@keyframes nfcFloat {
+  0%, 100% { transform: rotate(-16deg) translateY(0px); }
+  50%       { transform: rotate(-16deg) translateY(-8px); }
+}
+
+/* iPhone 18-style phone frame */
+.phoneFrame {
+  position: relative;
+  width: 240px;
+  aspect-ratio: 300 / 610;
+  filter: drop-shadow(0 28px 60px rgba(0,0,0,0.5)) drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  flex-shrink: 0;
+}
+
+/* SVG frame sits on top */
+.frameShell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Content wrapper — matches screen inset (8/300 * 240 ≈ 6.4px) */
+.phoneVideoWrap {
+  position: absolute;
+  top: 6.4px;
+  left: 6.4px;
+  width: calc(100% - 12.8px);
+  height: calc(100% - 12.8px);
+  border-radius: calc(38 / 300 * 240px);
+  overflow: hidden;
+  z-index: 1;
+  background: #000;
+}
+
+.phoneVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Dark mode ── */
+@media (prefers-color-scheme: dark) {
+  .card {
+    border-color: rgba(255,255,255,0.08);
+    box-shadow: 0 4px 32px rgba(0,0,0,0.3);
+  }
+  .tag {
+    border-color: rgba(255,255,255,0.1);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .textPanel {
+    padding: 2rem 1.5rem;
+    min-height: auto;
+  }
+
+  .visualPanel {
+    min-height: 280px;
+  }
+
+  .stepWrap {
+    position: relative; /* disable sticky on mobile */
+  }
+
+  .ghost {
+    font-size: 5rem;
+  }
+}

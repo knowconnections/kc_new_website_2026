@@ -1,0 +1,15 @@
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.fromUp    { transform: translateY(48px); }
+.fromDown  { transform: translateY(-48px); }
+.fromLeft  { transform: translateX(-48px); }
+.fromRight { transform: translateX(48px); }
+
+.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}

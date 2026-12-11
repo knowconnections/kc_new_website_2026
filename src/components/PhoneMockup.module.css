@@ -1,0 +1,206 @@
+﻿.phone {
+  width: 300px;
+  height: 620px;
+  background: var(--fg);
+  border-radius: 44px;
+  padding: 10px;
+  box-shadow:
+    0 40px 80px rgba(124,152,245,0.25),
+    0 0 0 1px rgba(255,255,255,0.08) inset;
+  position: relative;
+  flex-shrink: 0;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 28px;
+  background: var(--fg);
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-alt);
+  border-radius: 36px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.7rem;
+}
+
+.statusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px 4px;
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 0.65rem;
+}
+
+.icons { display: flex; gap: 6px; align-items: center; }
+
+.appHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 16px 6px;
+}
+
+.greeting { color: var(--fg-muted); font-size: 0.6rem; margin-bottom: 2px; }
+
+.appTitle { font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; color: var(--fg); }
+
+.bell {
+  width: 30px; height: 30px;
+  background: var(--bg);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--fg);
+  position: relative;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.bellDot {
+  position: absolute;
+  top: 5px; right: 5px;
+  width: 7px; height: 7px;
+  background: #f87171;
+  border-radius: 50%;
+  border: 1.5px solid var(--bg-alt);
+}
+
+.searchBar {
+  margin: 0 12px 8px;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 7px 10px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--fg-muted);
+  font-size: 0.65rem;
+  border: 1px solid var(--border);
+}
+
+.section { padding: 0 12px 8px; }
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: var(--fg);
+  font-size: 0.68rem;
+}
+
+.seeAll { color: var(--accent); font-weight: 600; }
+
+.cards { display: flex; flex-direction: column; gap: 5px; }
+
+.card {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+}
+
+.cardAvatar {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 0.6rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cardInfo { flex: 1; min-width: 0; }
+
+.cardName { font-weight: 700; color: var(--fg); font-size: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.cardRole { color: var(--fg-muted); font-size: 0.58rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.matchBadge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 2px 5px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.connectBtn {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 7px;
+  padding: 4px 8px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.activity { display: flex; flex-direction: column; gap: 5px; }
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+}
+
+.activityDot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+.activityText { flex: 1; color: var(--fg-muted); font-size: 0.6rem; min-width: 0; }
+
+.activityText strong { color: var(--fg); }
+
+.activityTime { color: var(--fg-muted); font-size: 0.58rem; flex-shrink: 0; }
+
+.tabBar {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  display: flex;
+  background: var(--bg);
+  padding: 6px 4px 10px;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--fg-muted);
+  font-size: 0.5rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.tab.tabActive { color: var(--accent); }

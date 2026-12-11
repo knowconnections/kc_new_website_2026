@@ -1,0 +1,196 @@
+.wrap {
+  position: fixed;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px;
+  z-index: 40;
+  pointer-events: none;
+  animation: float 4s ease-in-out infinite;
+}
+
+.tree {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.45));
+}
+
+.seedImg {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  animation: seedBounce 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+}
+
+:global([data-theme="dark"]) .seedImg {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+@keyframes seedBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45%       { transform: translateY(-6px) scale(1.05); }
+  60%       { transform: translateY(-3px) scale(1.02); }
+}
+
+.treeImgWrap {
+  width: 100%;
+  /* clip-path applied inline; transition gives organic non-linear feel per scroll tick */
+  transition: clip-path 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.treeImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply; /* removes white background */
+  filter: drop-shadow(0 4px 8px rgba(34, 197, 94, 0.35));
+}
+
+
+.pct {
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #22c55e;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+  opacity: 0.75;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(-50%) translateY(0px); }
+  50%       { transform: translateY(-50%) translateY(-8px); }
+}
+
+/* ── Wind hint overlay — appears then fades, one-shot ── */
+.windOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  pointer-events: none;
+  animation: hintLifecycle 3.6s ease-in-out 1 forwards;
+}
+
+@keyframes hintLifecycle {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  65%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.windSvg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Each wind line sweeps left → right exactly once (single gust) */
+.wl {
+  fill: none;
+  stroke: #52b788;
+  stroke-linecap: round;
+  stroke-dasharray: 0.14 0.18;
+  animation: windSweep 1.6s ease-in-out 1 forwards;
+}
+
+.wl1 { stroke-width: 0.25; stroke-opacity: 0.70; animation-delay: 0.10s; }
+.wl2 { stroke-width: 0.20; stroke-opacity: 0.85; animation-delay: 0.17s; }
+.wl3 { stroke-width: 0.25; stroke-opacity: 0.75; animation-delay: 0.24s; }
+.wl4 { stroke-width: 0.30; stroke-opacity: 0.90; animation-delay: 0.30s; }
+.wl5 { stroke-width: 0.20; stroke-opacity: 0.75; animation-delay: 0.37s; }
+.wl6 { stroke-width: 0.25; stroke-opacity: 0.65; animation-delay: 0.44s; }
+.wl7 { stroke-width: 0.15; stroke-opacity: 0.55; animation-delay: 0.50s; }
+
+/* Dash rushes from start of path (left) to end (right) in one pass */
+@keyframes windSweep {
+  0%   { stroke-dashoffset:  0.35; }
+  100% { stroke-dashoffset: -1.00; }
+}
+
+/* ── Flying leaves — 3 animation types applied via class ── */
+.leaf {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  /* size and animationDelay come from inline style */
+}
+
+.flyUp   { animation: leafFlyUp   2.0s ease-in-out 1 forwards; }
+.flyDown { animation: leafFlyDown 2.1s ease-in-out 1 forwards; }
+.flyMid  { animation: leafFlyMid  1.9s ease-in-out 1 forwards; }
+
+/* Arcs upward mid-flight */
+@keyframes leafFlyUp {
+  0%   { transform: translateX(-10px) translateY(0)    rotate(0deg);  opacity: 0;    }
+  8%   {                                                               opacity: 1;    }
+  28%  { transform: translateX(24vw)  translateY(-20px) rotate(55deg);               }
+  55%  { transform: translateX(54vw)  translateY(8px)   rotate(-28deg);              }
+  80%  { transform: translateX(80vw)  translateY(-10px) rotate(38deg); opacity: 0.8; }
+  93%  {                                                               opacity: 0.3;  }
+  100% { transform: translateX(97vw)  translateY(4px)   rotate(12deg); opacity: 0;   }
+}
+
+/* Dips downward mid-flight */
+@keyframes leafFlyDown {
+  0%   { transform: translateX(-10px) translateY(0)    rotate(0deg);  opacity: 0;    }
+  8%   {                                                               opacity: 1;    }
+  28%  { transform: translateX(22vw)  translateY(16px)  rotate(-50deg);              }
+  55%  { transform: translateX(52vw)  translateY(-6px)  rotate(32deg);               }
+  80%  { transform: translateX(78vw)  translateY(12px)  rotate(-33deg); opacity: 0.8;}
+  93%  {                                                               opacity: 0.3;  }
+  100% { transform: translateX(97vw)  translateY(-3px)  rotate(8deg);  opacity: 0;   }
+}
+
+/* Nearly horizontal, slight wobble */
+@keyframes leafFlyMid {
+  0%   { transform: translateX(-10px) translateY(0)    rotate(0deg);  opacity: 0;    }
+  8%   {                                                               opacity: 1;    }
+  28%  { transform: translateX(26vw)  translateY(-8px)  rotate(42deg);               }
+  55%  { transform: translateX(55vw)  translateY(5px)   rotate(-18deg);              }
+  80%  { transform: translateX(81vw)  translateY(-5px)  rotate(28deg); opacity: 0.8; }
+  93%  {                                                               opacity: 0.3;  }
+  100% { transform: translateX(97vw)  translateY(2px)   rotate(6deg);  opacity: 0;   }
+}
+
+/* ── Scroll hint text ── */
+.scrollHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #22c55e;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: center;
+  margin-top: 6px;
+  white-space: nowrap;
+  text-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+  animation: hintTextShow 3.6s ease-in-out 1 forwards;
+}
+
+@keyframes hintTextShow {
+  0%   { opacity: 0; transform: translateY(6px);  }
+  18%  { opacity: 1; transform: translateY(0);    }
+  65%  { opacity: 1; transform: translateY(0);    }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.scrollArrow {
+  display: inline-block;
+  font-size: 1.1rem;
+  animation: arrowBounce 0.55s ease-in-out 4 forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(4px); }
+}
+
+@media (max-width: 768px) {
+  .wrap { display: none; }
+  .windOverlay { display: none; }
+}
