@@ -29,7 +29,7 @@ export default function Hero() {
         </div>
 
         <h1 className={styles.headline}>
-          Your next business deal is<br />
+          Your next business deal is <br />
           <span className={styles.gradient}>already in your contacts.</span>
         </h1>
 
