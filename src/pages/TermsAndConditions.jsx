@@ -61,6 +61,12 @@ export default function TermsAndConditions() {
       title="Terms & Conditions"
       subtitle="Please read these terms carefully before using our services. By accessing KnowConnections, you agree to be bound by these terms."
       sections={sections}
+      seo={{
+        title: 'Terms & Conditions',
+        description: 'Read the KnowConnections Terms and Conditions. Understand your rights and responsibilities when using our digital business card and AI networking platform.',
+        canonical: '/terms',
+        keywords: 'KnowConnections terms and conditions, terms of service, networking app terms',
+      }}
     />
   );
 }

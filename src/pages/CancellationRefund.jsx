@@ -81,6 +81,12 @@ export default function CancellationRefund() {
       title="Cancellation & Refund Policy"
       subtitle="We want you to be happy with KnowConnections. Here's everything you need to know about cancellations and refunds."
       sections={sections}
+      seo={{
+        title: 'Cancellation & Refund Policy',
+        description: 'KnowConnections Cancellation and Refund Policy. Learn about our refund process, eligibility conditions, and how to request a cancellation.',
+        canonical: '/cancellation-refund',
+        keywords: 'KnowConnections refund policy, cancellation policy, subscription refund',
+      }}
     />
   );
 }

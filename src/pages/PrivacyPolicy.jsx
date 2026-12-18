@@ -87,6 +87,12 @@ export default function PrivacyPolicy() {
       title="Privacy Policy"
       subtitle="We are committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal information."
       sections={sections}
+      seo={{
+        title: 'Privacy Policy',
+        description: 'Read the KnowConnections Privacy Policy. Learn how we collect, use, and protect your personal data when you use our digital business card and networking app.',
+        canonical: '/privacy',
+        keywords: 'KnowConnections privacy policy, data protection, personal data, networking app privacy',
+      }}
     />
   );
 }

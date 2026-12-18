@@ -83,6 +83,12 @@ export default function ShippingDelivery() {
       title="Shipping & Delivery Policy"
       subtitle="KnowConnections is a digital-first platform. This policy covers shipping for any physical items we may offer."
       sections={sections}
+      seo={{
+        title: 'Shipping & Delivery Policy',
+        description: 'KnowConnections Shipping and Delivery Policy. As a digital platform, most services are instant. Read about delivery timelines for any physical items.',
+        canonical: '/shipping-delivery',
+        keywords: 'KnowConnections shipping policy, delivery policy, digital product delivery',
+      }}
     />
   );
 }

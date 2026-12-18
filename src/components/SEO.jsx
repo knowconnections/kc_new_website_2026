@@ -5,8 +5,8 @@ const DEFAULT_IMAGE = `${BASE_URL}/logo.webp`;
 
 export default function SEO({ title, description, canonical, image, type = 'website', keywords }) {
   const fullTitle = title
-    ? `${title} | KnowConnect`
-    : 'KnowConnect — Digital Business Card & Professional Networking App';
+    ? `${title} | KnowConnections`
+    : 'KnowConnections — Digital Business Card & Professional Networking App';
   const fullCanonical = canonical ? `${BASE_URL}${canonical}` : BASE_URL;
   const ogImage = image || DEFAULT_IMAGE;
 
@@ -20,7 +20,7 @@ export default function SEO({ title, description, canonical, image, type = 'webs
 
       {/* Open Graph */}
       <meta property="og:type" content={type} />
-      <meta property="og:site_name" content="KnowConnect" />
+      <meta property="og:site_name" content="KnowConnections" />
       <meta property="og:title" content={fullTitle} />
       {description && <meta property="og:description" content={description} />}
       <meta property="og:image" content={ogImage} />
