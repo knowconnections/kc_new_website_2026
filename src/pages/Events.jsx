@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import styles from './Events.module.css';
+import SEO from '../components/SEO';
 
 const galleryItems = [
   { id: 1, type: 'image', category: 'conference', src: '/event-1.webp', alt: 'Bengaluru Tech Summit Booth', label: 'Bengaluru Tech Summit 2026' },
@@ -86,6 +87,12 @@ export default function Events() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title="Events — KnowConnect at Tech & Business Summits"
+        description="See KnowConnect in action at leading tech conferences, business summits, and networking events across India. Photos, videos, and highlights."
+        canonical="/events"
+        keywords="KnowConnect events, networking events India, tech summit, business conference, digital card event"
+      />
 
       {/* ── Hero ── */}
       <section className={styles.hero}>

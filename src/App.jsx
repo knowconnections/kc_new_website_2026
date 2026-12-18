@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingDownload from './components/FloatingDownload';
@@ -56,7 +57,7 @@ function Home() {
 
 export default function App() {
   return (
-    <>
+    <HelmetProvider>
       <Navbar />
       <ScrollTree />
       <FloatingDownload />
@@ -78,6 +79,6 @@ export default function App() {
         <Route path="/events" element={<Events />} />
       </Routes>
       <Footer />
-    </>
+    </HelmetProvider>
   );
 }

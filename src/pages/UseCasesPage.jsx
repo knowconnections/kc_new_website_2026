@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import { usecases } from '../data/usecases';
 import styles from './UseCasesPage.module.css';
+import SEO from '../components/SEO';
 
 const CATEGORIES = ['All', 'Digital Identity', 'Smart Networking', 'Contact Management', 'Business'];
 
@@ -43,6 +44,12 @@ export default function UseCasesPage() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title="Use Cases — How Professionals Use KnowConnect"
+        description="Discover how sales reps, founders, consultants, and enterprise teams use KnowConnect to network smarter, follow up faster, and close more deals."
+        canonical="/use-cases"
+        keywords="KnowConnect use cases, digital card for sales, networking for founders, enterprise networking app, smart follow-up"
+      />
       <section className={styles.hero}>
         <div className={styles.heroBg} />
         <div ref={heroRef} className={`${styles.heroInner} reveal ${heroVisible ? 'in-view' : ''}`}>

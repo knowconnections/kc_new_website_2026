@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import styles from './Contact.module.css';
+import SEO from '../components/SEO';
 
 const socials = [
   { label: 'LinkedIn',  href: 'https://www.linkedin.com/company/know-connections/', icon: (
@@ -48,6 +49,12 @@ export default function Contact() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title="Contact Us"
+        description="Get in touch with the KnowConnect team. Book a demo, ask a question, or reach out via WhatsApp, email, or phone. We're here to help."
+        canonical="/contact"
+        keywords="contact KnowConnect, book demo, KnowConnections support, networking app contact"
+      />
 
       {/* ── Hero ── */}
       <section className={styles.hero}>

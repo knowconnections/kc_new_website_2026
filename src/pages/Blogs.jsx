@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import { blogs } from '../data/blogs';
 import styles from './Blogs.module.css';
+import SEO from '../components/SEO';
 
 const categoryColors = {
   Business: { bg: 'rgba(124,152,245,0.12)', color: '#7C98F5' },
@@ -50,6 +51,12 @@ export default function Blogs() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title="Blog — Networking Tips & Digital Card Guides"
+        description="Read practical guides on digital business cards, AI follow-ups, NFC sharing, QR codes, and real KnowConnect user stories. Stay ahead in professional networking."
+        canonical="/blogs"
+        keywords="digital business card blog, networking tips, AI follow-up guide, NFC card tips, KnowConnect blog"
+      />
       <section className={styles.hero}>
         <div className={styles.heroBg} />
         <div ref={heroRef} className={`${styles.heroInner} reveal ${heroVisible ? 'in-view' : ''}`}>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getBlogBySlug, blogs } from '../data/blogs';
 import styles from './BlogPost.module.css';
+import SEO from '../components/SEO';
 
 const categoryColors = {
   Business: { bg: 'rgba(124,152,245,0.12)', color: '#7C98F5' },
@@ -97,6 +98,14 @@ export default function BlogPost() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title={blog.title}
+        description={blog.excerpt}
+        canonical={`/blogs/${blog.slug}`}
+        image={blog.image}
+        type="article"
+        keywords={`${blog.category}, digital business card, KnowConnect blog, professional networking`}
+      />
       {/* ── Hero ── */}
       <header className={styles.hero}>
         <div className={styles.heroBg} />

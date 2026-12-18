@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getUseCaseBySlug, usecases } from '../data/usecases';
 import styles from './UseCasePage.module.css';
+import SEO from '../components/SEO';
 
 function Section({ section }) {
   if (section.type === 'callout') {
@@ -77,6 +78,12 @@ export default function UseCasePage() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title={uc.title}
+        description={uc.excerpt}
+        canonical={`/use-cases/${uc.slug}`}
+        keywords={`${uc.category}, KnowConnect use case, ${uc.feature}, professional networking`}
+      />
       {/* ── Hero ── */}
       <header className={styles.hero} style={{ '--uc-accent': uc.accentColor }}>
         <div className={styles.heroBg} style={{ background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${uc.accentColor}1a 0%, transparent 70%)` }} />

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import styles from './About.module.css';
+import SEO from '../components/SEO';
 
 /* ── Stats ── */
 const stats = [
@@ -140,6 +141,12 @@ export default function About() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title="About Us"
+        description="Learn about KnowConnect — the team building India's smartest digital business card and professional networking platform. Our mission, values, and story."
+        canonical="/about"
+        keywords="about KnowConnect, KnowConnections team, digital networking India, smart business card company"
+      />
 
       {/* ── Hero ── */}
       <section className={styles.hero}>

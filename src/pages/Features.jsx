@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import styles from './Features.module.css';
+import SEO from '../components/SEO';
 
 /* ── Feature cards ── */
 const features = [
@@ -185,6 +186,12 @@ export default function Features() {
 
   return (
     <div className={styles.page}>
+      <SEO
+        title="Features — 17 Powerful Networking Tools"
+        description="Explore all 17 KnowConnect features: Digital Business Card, AI Scanner, NFC sharing, AI Follow-ups, Analytics, Leads Management, Mini Website, and more."
+        canonical="/features"
+        keywords="KnowConnect features, digital business card features, AI follow-up, NFC card, contact analytics, leads management app"
+      />
 
       {/* ── Hero ── */}
       <section className={styles.hero}>
