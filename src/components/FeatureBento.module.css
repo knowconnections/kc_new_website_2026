@@ -567,16 +567,22 @@
   .card {
     min-height: 0;
     border-radius: 16px;
-    padding: 1rem;
+    padding: 1rem 1rem 1.1rem;
+  }
+
+  .cardBottom {
+    gap: 0.55rem;
   }
 
   .chip {
     font-size: 0.58rem;
     padding: 0.22rem 0.6rem;
+    margin-bottom: 0.3rem;
   }
 
   .cardTitle {
     font-size: 1rem;
+    margin-bottom: 0.1rem;
   }
 
   /* Hide descriptions on regular cards — keep only flagship & wide */
