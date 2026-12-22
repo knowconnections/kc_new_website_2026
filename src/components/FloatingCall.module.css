@@ -12,6 +12,16 @@
   cursor: pointer;
 }
 
+@media (max-width: 640px) {
+  .btn {
+    left: auto;
+    right: 1rem;
+    bottom: 5rem;
+    width: auto;
+    gap: 0.2rem;
+  }
+}
+
 .circle {
   width: 56px;
   height: 56px;
@@ -50,6 +60,20 @@
   border-radius: 999px;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .circle {
+    width: 44px;
+    height: 44px;
+  }
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .label {
+    display: none;
+  }
 }
 
 :global([data-theme='dark']) .label {
