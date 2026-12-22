@@ -8,7 +8,7 @@ export default function LegalPage({ title, subtitle, sections, seo }) {
 
   return (
     <div className={styles.page}>
-      {seo && <SEO {...seo} />
+      {seo && <SEO {...seo} />}
       <header className={styles.hero}>
         <div className={styles.heroBg} />
         <div className={styles.heroInner}>
