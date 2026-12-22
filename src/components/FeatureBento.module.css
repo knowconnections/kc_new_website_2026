@@ -521,10 +521,15 @@
 }
 
 @media (max-width: 900px) {
+  .bentoWrap {
+    overflow-x: unset;
+    padding: 0 1rem 4rem;
+  }
+
   .bento {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: none;
-    min-width: 400px;
+    min-width: 0;
   }
 
   /* Reset all explicit placement — let CSS auto-flow handle it */
@@ -542,4 +547,22 @@
 
   /* Show all descriptions on tablet/mobile since height is variable */
   .cardDesc { display: block !important; }
+}
+
+@media (max-width: 480px) {
+  .bentoWrap {
+    padding: 0 0.75rem 3rem;
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .item1, .item2, .item5, .item8, .item12, .item14, .item17, .item18 {
+    grid-column: 1;
+  }
+
+  .card { min-height: 130px; border-radius: 18px; }
+  .item1 { min-height: 180px; }
 }
