@@ -191,6 +191,9 @@
 }
 
 @media (max-width: 768px) {
-  .wrap { display: none; }
-  .windOverlay { display: none; }
+  .wrap {
+    width: 64px;
+    right: 0.25rem;
+  }
+  .pct { font-size: 0.52rem; }
 }
