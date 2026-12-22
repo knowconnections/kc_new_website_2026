@@ -198,7 +198,7 @@ function AskAIScreen() {
 const features = [
   { id: 'dialpad',  label: 'Magic Dialpad', tagline: 'Very powerful and unique',           stat: '3× warmer first calls',        video: null, youtube: '9D9fhEadziI',          Screen: DialpadScreen },
   { id: 'scanner',  label: 'AI Scanner',    tagline: 'One scan get all information',       stat: '47K cards scanned this month',  video: null, youtube: 'mvQqoEXSECM',          Screen: ScannerScreen },
-  { id: 'nfc',      label: 'NFC Card',      tagline: 'Makes you look professional',        stat: '213 saves on average/month',    video: '/videos/KC_Digital_Card_loop.mp4', Screen: DigitalCardScreen },
+  { id: 'nfc',      label: 'NFC Card',      tagline: 'Makes you look professional',        stat: '213 saves on average/month',    video: null, youtube: '7Ukh24spLB8', Screen: DigitalCardScreen },
   { id: 'qr',       label: 'QR',            tagline: 'Even when you don\'t have internet', stat: 'Share anywhere, offline too',   video: null,                               Screen: DigitalCardScreen },
 ];
 
